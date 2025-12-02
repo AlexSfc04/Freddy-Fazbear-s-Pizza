@@ -1,0 +1,37 @@
+{% extends 'freddyapp/base.html' %}
+
+{% block content %}
+    <h2>{{ title }}</h2> <form method="post">
+        {% csrf_token %}
+        
+        <p>
+            {{ form.name.label_tag }}<br>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </p>
+
+        <p>
+            {{ form.animal.label_tag }}<br>
+            {{ form.animal }}
+            {{ form.animal.errors }}
+        </p>
+
+        <p>
+            {{ form.build_date.label_tag }}<br>
+            {{ form.build_date }} {{ form.build_date.errors }}
+        </p>
+
+        <p>
+            {{ form.decommissioned.label_tag }} {{ form.decommissioned }}
+            {{ form.decommissioned.errors }}
+        </p>
+
+        <p>
+            {{ form.parties.label_tag }}<br>
+            {{ form.parties }}
+            {{ form.parties.errors }}
+        </p>
+
+        <button type="submit">Send</button>
+    </form>
+{% endblock %}
